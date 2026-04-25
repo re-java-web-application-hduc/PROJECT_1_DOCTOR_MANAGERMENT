@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor List</title>
+</head>
+<body>
+
+<h2>Doctor List</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Specialty</th>
+        <th>Experience</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Avatar</th>
+    </tr>
+
+    <tr th:each="doctor : ${doctors}">
+        <td th:text="${doctor.id}"></td>
+        <td th:text="${doctor.doctorName}"></td>
+        <td th:text="${doctor.specialty}"></td>
+        <td th:text="${doctor.yearsOfExperience}"></td>
+        <td th:text="${doctor.phone}"></td>
+        <td th:text="${doctor.address}"></td>
+        <td>
+            <img th:src="@{'/images/' + ${doctor.avatar}}" width="80"/>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
